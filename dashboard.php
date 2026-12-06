@@ -4,20 +4,22 @@
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<div class="d-flex min-vh-100">
+<div class="d-flex vh-100 overflow-hidden">
 
-    <!-- Sidebar -->
+    <!-- Sidebar: 100vh -->
     <?php include __DIR__ . '/includes/sidebar.php'; ?>
 
-    <!-- Main Area -->
-    <div class="flex-grow-1 overflow-hidden">
+    <!-- Right Side -->
+    <div class="d-flex flex-column flex-grow-1 overflow-hidden">
 
-        <!-- Navbar -->
-        <?php include __DIR__ . '/includes/navbar.php'; ?>
+        <!-- Sticky Navbar -->
+        <div class="flex-shrink-0">
+            <?php include __DIR__ . '/includes/navbar.php'; ?>
+        </div>
 
-        <!-- Page Content -->
-        <main class="container-fluid bg-body-tertiary p-4">
-            <!-- Dashboard content here -->
+        <!-- Scrollable Dashboard Content -->
+        <main class="flex-grow-1 overflow-auto bg-body-tertiary p-4">
+
             <?php include __DIR__ . '/includes/dashboard_oview.php'; ?>
 
         </main>

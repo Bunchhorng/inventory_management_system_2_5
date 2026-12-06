@@ -9,7 +9,7 @@
 </head>
 <body class="bg-body-tertiary">
 
-    <div class="d-flex flex-column flex-shrink-0 bg-white border-end shadow-sm min-vh-100 p-3"
+    <div class="d-flex flex-column flex-shrink-0 vh-100 bg-white border-end p-3"
          style="width: 280px;">
 
         <!-- Logo -->

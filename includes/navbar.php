@@ -1,5 +1,5 @@
 <!-- Navbar -->
- <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm px-3 py-3">
+ <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm px-3 py-3 ">
 
     <div class="container-fluid">
 
