@@ -17,15 +17,11 @@ require_once __DIR__ . '/includes/header.php';
 
         <!-- Page Content -->
         <main class="container-fluid bg-body-tertiary p-4">
-
-            <h4 class="fw-bold mb-4">Dashboard Overview</h4>
-
             <!-- Dashboard content here -->
+            <?php include __DIR__ . '/includes/dashboard_oview.php'; ?>
 
         </main>
 
     </div>
 
 </div>
-
-<?php include __DIR__ . '/includes/footer.php'; ?>
