@@ -62,7 +62,7 @@
             </li>
 
             <li class="nav-item">
-                <a href="#"
+                <a href="/inventory_management_system_v2/users/index.php"
                    class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
                     <i class="bi bi-people fs-5"></i>
                     <span>Manage users</span>
