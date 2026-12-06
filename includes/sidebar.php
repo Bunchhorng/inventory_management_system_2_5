@@ -47,21 +47,11 @@
             <li class="nav-item">
                 <a href="#"
                    class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
-                    <i class="bi bi-house-door fs-5"></i>
-                    <span>Home</span>
+                    <i class="bi bi-tags-fill fs-5"></i>
+                    <span>Categoies</span>
                 </a>
             </li>
 
-            <li class="nav-item">
-                <a href="#"
-                   class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
-                    <i class="bi bi-bag-check fs-5"></i>
-                    <span>Orders</span>
-                    <span class="badge text-bg-primary rounded-pill ms-auto">
-                        12
-                    </span>
-                </a>
-            </li>
 
             <li class="nav-item">
                 <a href="#"
@@ -75,7 +65,7 @@
                 <a href="#"
                    class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
                     <i class="bi bi-people fs-5"></i>
-                    <span>Customers</span>
+                    <span>Manage users</span>
                 </a>
             </li>
 
