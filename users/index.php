@@ -221,11 +221,11 @@ require_once __DIR__ . '/../includes/header.php';
                                                         aria-label="View user">
                                                     <i class="bi bi-eye"></i>
                                                 </button>
-                                                <button type="button"
+                                                <a href="/inventory_management_system_v2/users/update.php"
                                                         class="btn btn-sm btn-light text-warning"
                                                         aria-label="Edit user">
                                                     <i class="bi bi-pencil-square"></i>
-                                                </button>
+                                                </a>
                                                 <button type="button"
                                                         class="btn btn-sm btn-light text-danger"
                                                         aria-label="Delete user">
