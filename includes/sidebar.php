@@ -54,7 +54,7 @@
 
 
             <li class="nav-item">
-                <a href="#"
+                <a href="/inventory_management_system_v2/products/index.php"
                    class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
                     <i class="bi bi-box-seam fs-5"></i>
                     <span>Products</span>
