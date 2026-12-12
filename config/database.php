@@ -1,6 +1,6 @@
 <?php
     function getDB(){
-        $host = "localhost";
+        $host = "127.0.0.1";
         $user = "root";
         $pass = "";
         $db_name = "inventory_management_v2";

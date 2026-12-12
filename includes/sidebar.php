@@ -36,7 +36,7 @@
         <ul class="nav nav-pills flex-column gap-2 mb-auto">
 
             <li class="nav-item">
-                <a href="#"
+                <a href="/inventory_management_system_v2/dashboard.php"
                    class="nav-link active d-flex align-items-center gap-3 py-3 rounded-3"
                    aria-current="page">
                     <i class="bi bi-speedometer2 fs-5"></i>
