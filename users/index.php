@@ -32,11 +32,11 @@ require_once __DIR__ . '/../includes/header.php';
                         </p>
                     </div>
 
-                    <button type="button"
+                    <a href="/inventory_management_system_v2/users/create.php"
                             class="btn btn-primary rounded-3 px-4 py-2">
                         <i class="bi bi-person-plus me-2"></i>
                         Add User
-                    </button>
+                    </a>
 
                 </div>
 
