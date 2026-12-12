@@ -22,7 +22,7 @@ require_once __DIR__ . '/../includes/header.php';
 
           <div class="d-flex justify-content-between align-items-center">
             <h1 class="fw-bold">Create Category</h1>
-            <a href="inventory_management_system_v2/categories/create.php"
+            <a href="/inventory_management_system_v2/categories/create.php"
             class="btn btn-primary">Add Category</a>
           </div>
 
