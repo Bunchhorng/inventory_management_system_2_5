@@ -45,7 +45,7 @@
             </li>
 
             <li class="nav-item">
-                <a href="#"
+                <a href="/inventory_management_system_v2/categories/index.php"
                    class="nav-link link-body-emphasis d-flex align-items-center gap-3 py-3 rounded-3">
                     <i class="bi bi-tags-fill fs-5"></i>
                     <span>Categoies</span>
