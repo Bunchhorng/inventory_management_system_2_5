@@ -38,7 +38,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <td>Electronic</td>
                 <td>11 Dec 2026</td>
                 <td>
-                    <a href="" class="btn btn-warning">Edit</a>
+                    <a href="/inventory_management_system_v2/categories/update.php" class="btn btn-warning">Edit</a>
                     <a href="" class="btn btn-danger">Delete</a>
                 </td>
             </tr>
