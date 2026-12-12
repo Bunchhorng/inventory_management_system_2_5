@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="d-flex vh-100 overflow-hidden">
 
-    <!-- Sidebar: 100vh -->
+    <!-- Sidebar -->
     <?php include __DIR__ . '/../includes/sidebar.php'; ?>
 
     <!-- Right Side -->
@@ -26,21 +26,21 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
                     <div>
-                        <h3 class="fw-bold mb-1">Student Management</h3>
+                        <h3 class="fw-bold mb-1">User Management</h3>
                         <p class="text-body-secondary mb-0">
-                            Manage and organize student records.
+                            Manage system users, roles, and account access.
                         </p>
                     </div>
 
                     <button type="button"
                             class="btn btn-primary rounded-3 px-4 py-2">
                         <i class="bi bi-person-plus me-2"></i>
-                        Add Student
+                        Add User
                     </button>
 
                 </div>
 
-                <!-- Student Table Card -->
+                <!-- User Table Card -->
                 <div class="card border-0 shadow-sm rounded-4">
 
                     <!-- Card Header -->
@@ -49,15 +49,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
                             <div>
-                                <h5 class="fw-bold mb-1">All Students</h5>
+                                <h5 class="fw-bold mb-1">All Users</h5>
                                 <small class="text-body-secondary">
-                                    Student records and enrollment details
+                                    User accounts and access details
                                 </small>
                             </div>
 
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
-                                <i class="bi bi-mortarboard me-1"></i>
-                                Academic Year 2026–2027
+                                <i class="bi bi-people me-1"></i>
+                                Total Users: 3
                             </span>
 
                         </div>
@@ -77,25 +77,27 @@ require_once __DIR__ . '/../includes/header.php';
                                     </span>
 
                                     <input type="search"
-                                        class="form-control bg-body-tertiary border-start-0 py-2"
-                                        placeholder="Search by name or student ID..."
-                                        aria-label="Search students">
+                                           class="form-control bg-body-tertiary border-start-0 py-2"
+                                           placeholder="Search by name, email or user ID..."
+                                           aria-label="Search users">
                                 </div>
                             </div>
 
-                            <!-- Class Filter -->
+                            <!-- Role Filter -->
                             <div class="col-md-3 col-lg-3">
-                                <select class="form-select py-2" aria-label="Filter by class">
-                                    <option selected>All Classes</option>
-                                    <option>Grade 10</option>
-                                    <option>Grade 11</option>
-                                    <option>Grade 12</option>
+                                <select class="form-select py-2"
+                                        aria-label="Filter by role">
+                                    <option selected>All Roles</option>
+                                    <option>Admin</option>
+                                    <option>Staff</option>
+                                    <option>Teacher</option>
                                 </select>
                             </div>
 
                             <!-- Status Filter -->
                             <div class="col-md-3 col-lg-2">
-                                <select class="form-select py-2" aria-label="Filter by status">
+                                <select class="form-select py-2"
+                                        aria-label="Filter by status">
                                     <option selected>All Status</option>
                                     <option>Active</option>
                                     <option>Inactive</option>
@@ -121,19 +123,19 @@ require_once __DIR__ . '/../includes/header.php';
                                 <thead class="table-light">
                                     <tr>
                                         <th class="py-3 ps-3">#</th>
-                                        <th>Student</th>
-                                        <th>Student ID</th>
-                                        <th>Gender</th>
-                                        <th>Class</th>
+                                        <th>User</th>
+                                        <th>User ID</th>
+                                        <th>Role</th>
                                         <th>Phone</th>
                                         <th>Status</th>
+                                        <th>Last Login</th>
                                         <th class="text-end pe-3">Actions</th>
                                     </tr>
                                 </thead>
 
                                 <tbody>
 
-                                    <!-- Student 1 -->
+                                    <!-- User 1 -->
                                     <tr>
                                         <td class="ps-3">01</td>
                                         <td>
@@ -149,31 +151,41 @@ require_once __DIR__ . '/../includes/header.php';
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>STU001</td>
-                                        <td>Male</td>
-                                        <td>Grade 10A</td>
+                                        <td>USR001</td>
+                                        <td>
+                                            <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">
+                                                Admin
+                                            </span>
+                                        </td>
                                         <td>012 345 678</td>
                                         <td>
                                             <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
                                                 Active
                                             </span>
                                         </td>
+                                        <td>12 Dec 2026</td>
                                         <td class="text-end pe-3">
                                             <div class="btn-group">
-                                                <button type="button" class="btn btn-sm btn-light text-primary" aria-label="View student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-primary"
+                                                        aria-label="View user">
                                                     <i class="bi bi-eye"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-warning" aria-label="Edit student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-warning"
+                                                        aria-label="Edit user">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-danger" aria-label="Delete student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-danger"
+                                                        aria-label="Delete user">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
                                         </td>
                                     </tr>
 
-                                    <!-- Student 2 -->
+                                    <!-- User 2 -->
                                     <tr>
                                         <td class="ps-3">02</td>
                                         <td>
@@ -189,31 +201,41 @@ require_once __DIR__ . '/../includes/header.php';
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>STU002</td>
-                                        <td>Female</td>
-                                        <td>Grade 11B</td>
+                                        <td>USR002</td>
+                                        <td>
+                                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
+                                                Staff
+                                            </span>
+                                        </td>
                                         <td>098 765 432</td>
                                         <td>
                                             <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
                                                 Active
                                             </span>
                                         </td>
+                                        <td>11 Dec 2026</td>
                                         <td class="text-end pe-3">
                                             <div class="btn-group">
-                                                <button type="button" class="btn btn-sm btn-light text-primary" aria-label="View student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-primary"
+                                                        aria-label="View user">
                                                     <i class="bi bi-eye"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-warning" aria-label="Edit student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-warning"
+                                                        aria-label="Edit user">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-danger" aria-label="Delete student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-danger"
+                                                        aria-label="Delete user">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
                                         </td>
                                     </tr>
 
-                                    <!-- Student 3 -->
+                                    <!-- User 3 -->
                                     <tr>
                                         <td class="ps-3">03</td>
                                         <td>
@@ -229,24 +251,34 @@ require_once __DIR__ . '/../includes/header.php';
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>STU003</td>
-                                        <td>Male</td>
-                                        <td>Grade 12A</td>
+                                        <td>USR003</td>
+                                        <td>
+                                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">
+                                                Teacher
+                                            </span>
+                                        </td>
                                         <td>011 234 567</td>
                                         <td>
                                             <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">
                                                 Inactive
                                             </span>
                                         </td>
+                                        <td>08 Dec 2026</td>
                                         <td class="text-end pe-3">
                                             <div class="btn-group">
-                                                <button type="button" class="btn btn-sm btn-light text-primary" aria-label="View student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-primary"
+                                                        aria-label="View user">
                                                     <i class="bi bi-eye"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-warning" aria-label="Edit student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-warning"
+                                                        aria-label="Edit user">
                                                     <i class="bi bi-pencil-square"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-light text-danger" aria-label="Delete student">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-light text-danger"
+                                                        aria-label="Delete user">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
@@ -262,10 +294,10 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
 
                             <small class="text-body-secondary">
-                                Showing 1 to 3 of 3 students
+                                Showing 1 to 3 of 3 users
                             </small>
 
-                            <nav aria-label="Student pagination">
+                            <nav aria-label="User pagination">
                                 <ul class="pagination pagination-sm mb-0">
                                     <li class="page-item disabled">
                                         <span class="page-link">Previous</span>
@@ -285,7 +317,6 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
             </div>
-
 
         </main>
 
