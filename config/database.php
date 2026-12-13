@@ -2,7 +2,7 @@
     function getDB(){
         $host = "127.0.0.1";
         $user = "root";
-        $pass = "";
+        $pass = "26sina@23";
         $db_name = "inventory_management_v2";
 
         $conn = mysqli_connect($host, $user, $pass, $db_name);
@@ -14,6 +14,3 @@
 
         return $conn;
     }
-
-    
-?>
