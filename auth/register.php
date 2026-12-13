@@ -55,6 +55,8 @@
         $stmt->execute();
         $stmt->close();
 
+        header("location: /../inventory_management_system_v2/auth/login.php");
+
     }
     $conn->close();
 ?>
