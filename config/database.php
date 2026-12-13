@@ -3,7 +3,7 @@
         $host = "127.0.0.1";
         $user = "root";
         $pass = "";
-        $db_name = "inventory_management_v2";
+        $db_name = "inventory_management";
 
         $conn = mysqli_connect($host, $user, $pass, $db_name);
 
@@ -13,7 +13,5 @@
         $conn->set_charset("utf8mb4");
 
         return $conn;
-    }
-
-    
+    }  
 ?>
