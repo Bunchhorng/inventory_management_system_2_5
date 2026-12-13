@@ -1,4 +1,87 @@
 <?php
+    require_once __DIR__ . '/../config/database.php';
+
+    $conn = getDB();
+
+    $error = "";
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+        $email = trim($_POST["email"] ?? "");
+        $password = $_POST["password"] ?? "";
+
+        if (empty($email) || $password === "") {
+            $error = "Email and password are required.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = "Invalid email address.";
+        } else {
+
+            // Find user by email
+            $stmt = $conn->prepare(
+                "SELECT id, username, email, password, role, status
+                FROM users
+                WHERE email = ?
+                LIMIT 1"
+            );
+
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+
+            $stmt->bind_result(
+                $id,
+                $username,
+                $userEmail,
+                $hashedPassword,
+                $role,
+                $status
+            );
+
+            if ($stmt->fetch()) {
+                $user = [
+                    "id" => $id,
+                    "username" => $username,
+                    "email" => $userEmail,
+                    "password" => $hashedPassword,
+                    "role" => $role,
+                    "status" => $status
+                ];
+            } else {
+                $user = null;
+            }
+
+            $stmt->close();
+
+            if ($user && password_verify($password, $user["password"])) {
+
+                if ($user["status"] !== "active") {
+                    $error = "Your account is not active.";
+                } else {
+
+                    // Prevent session fixation
+                    session_regenerate_id(true);
+
+                    // Store user information
+                    $_SESSION["user_id"] = $user["id"];
+                    $_SESSION["username"] = $user["username"];
+                    $_SESSION["email"] = $user["email"];
+                    $_SESSION["role"] = $user["role"];
+
+                    // Redirect after login
+                    header("Location: ../dashboard.php");
+                    exit;
+                }
+
+            } else {
+                $error = "Invalid email or password.";
+                 header("Location: ../login.php");
+                exit;
+            }
+        }
+    }
+
+    $conn->close();
+
+
     require_once __DIR__ . '/../includes/header.php';
 ?>
 <body class="bg-body-tertiary">
@@ -103,7 +186,7 @@
                 </div>
 
                 <!-- LOGIN FORM: UI ONLY -->
-                <form>
+                <form method="post">
 
                     <!-- Email -->
                     <div class="mb-4">
@@ -169,7 +252,7 @@
                     </div>
 
                     <!-- Login Button -->
-                    <button type="button"
+                    <button type="submit"
                             class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3">
                         <i class="bi bi-box-arrow-in-right me-2"></i>
                         Sign In

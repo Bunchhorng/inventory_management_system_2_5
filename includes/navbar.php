@@ -154,7 +154,7 @@
                         <li><hr class="dropdown-divider"></li>
 
                         <li>
-                            <a class="dropdown-item text-danger py-2" href="#">
+                            <a class="dropdown-item text-danger py-2" href="/../inventory_management_system_v2/auth/logout.php">
                                 <i class="bi bi-box-arrow-right me-2"></i>
                                 Logout
                             </a>
