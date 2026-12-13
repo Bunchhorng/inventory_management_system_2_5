@@ -3,7 +3,7 @@
         $host = "127.0.0.1";
         $user = "root";
         $pass = "";
-        $db_name = "inventory_management";
+        $db_name = "inventory_management_v2";
 
         $conn = mysqli_connect($host, $user, $pass, $db_name);
 
