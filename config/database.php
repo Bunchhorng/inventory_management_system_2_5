@@ -9,10 +9,11 @@
 
         if(!$conn){
             echo "Connect to database failed";
-        }else{
-            echo "Connectt database success";
         }
+        $conn->set_charset("utf8mb4");
+
+        return $conn;
     }
 
-    getDB();
+    
 ?>

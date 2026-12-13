@@ -1,5 +1,62 @@
 <?php
     require_once __DIR__ . '/../includes/header.php';
+    require_once __DIR__ . '/../config/database.php';
+
+    $conn = getDB();
+
+    if($_SERVER['REQUEST_METHOD']==="POST"){
+        $username = trim($_POST['username'] ?? "");
+        $password = trim($_POST['password'] ?? "");
+        $email = trim($_POST['email'] ?? "");
+
+        if (empty($username) || empty($email) || empty($password)) {
+            die("All fields are required");
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            die("Invalid email address");
+        }
+
+        if (strlen($password) < 8) {
+            die("Password must be at least 8 characters");
+        }
+
+        // Check duplicate username or email
+        $stmt = $conn->prepare(
+            "SELECT id FROM users WHERE username = ? OR email = ?"
+        );
+
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            die("Username or email already exists");
+        }
+
+        $stmt->close();
+
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        // Insert new user
+        $stmt = $conn->prepare(
+            "INSERT INTO users
+            (username, email, password, created_at, updated_at)
+            VALUES (?, ?, ?, NOW(), NOW())"
+        );
+
+        $stmt->bind_param(
+            "sss",
+            $username,
+            $email,
+            $hashedPassword
+        );
+
+        $stmt->execute();
+        $stmt->close();
+
+    }
+    $conn->close();
 ?>
 
 <body class="bg-body-tertiary">
@@ -94,31 +151,11 @@
                 </div>
 
                 <!-- Register Form: UI Only -->
-                <form>
+                <form method="post">
 
                     <div class="row g-3">
-
-                        <!-- Full Name -->
-                        <div class="col-md-6">
-                            <label for="fullName" class="form-label fw-medium">
-                                Full Name
-                            </label>
-
-                            <div class="input-group">
-                                <span class="input-group-text bg-body-tertiary">
-                                    <i class="bi bi-person"></i>
-                                </span>
-
-                                <input type="text"
-                                       class="form-control py-3"
-                                       id="fullName"
-                                       name="full_name"
-                                       placeholder="John Doe">
-                            </div>
-                        </div>
-
                         <!-- Username -->
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <label for="username" class="form-label fw-medium">
                                 Username
                             </label>
@@ -137,7 +174,7 @@
                         </div>
 
                         <!-- Email -->
-                        <div class="col-12">
+                        <div class="col-6">
                             <label for="email" class="form-label fw-medium">
                                 Email Address
                             </label>
@@ -174,25 +211,6 @@
                             </div>
                         </div>
 
-                        <!-- Confirm Password -->
-                        <div class="col-md-6">
-                            <label for="confirmPassword" class="form-label fw-medium">
-                                Confirm Password
-                            </label>
-
-                            <div class="input-group">
-                                <span class="input-group-text bg-body-tertiary">
-                                    <i class="bi bi-shield-lock"></i>
-                                </span>
-
-                                <input type="password"
-                                       class="form-control py-3"
-                                       id="confirmPassword"
-                                       name="confirm_password"
-                                       placeholder="Confirm password">
-                            </div>
-                        </div>
-
                         <!-- Terms -->
                         <div class="col-12 mt-4">
                             <div class="form-check">
@@ -216,7 +234,7 @@
 
                         <!-- Register Button -->
                         <div class="col-12 mt-4">
-                            <button type="button"
+                            <button type="submit"
                                     class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3">
                                 <i class="bi bi-person-plus me-2"></i>
                                 Create Account
