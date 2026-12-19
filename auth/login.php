@@ -1,89 +1,102 @@
 <?php
-    require_once __DIR__ . '/../config/database.php';
 
-    $conn = getDB();
+session_start();
 
-    $error = "";
+require_once __DIR__ . '/../config/database.php';
 
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+$conn = getDB();
 
-        $email = trim($_POST["email"] ?? "");
-        $password = $_POST["password"] ?? "";
+$error = "";
+$email = "";
 
-        if (empty($email) || $password === "") {
-            $error = "Email and password are required.";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $error = "Invalid email address.";
-        } else {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-            // Find user by email
-            $stmt = $conn->prepare(
-                "SELECT id, username, email, password, role, status
-                FROM users
-                WHERE email = ?
-                LIMIT 1"
-            );
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
+    // Validation
+    if (empty($email) || empty($password)) {
 
-            $stmt->bind_result(
-                $id,
-                $username,
-                $userEmail,
-                $hashedPassword,
-                $role,
-                $status
-            );
+        $error = "Email and password are required.";
 
-            if ($stmt->fetch()) {
-                $user = [
-                    "id" => $id,
-                    "username" => $username,
-                    "email" => $userEmail,
-                    "password" => $hashedPassword,
-                    "role" => $role,
-                    "status" => $status
-                ];
-            } else {
-                $user = null;
-            }
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
-            $stmt->close();
+        $error = "Invalid email address.";
 
-            if ($user && password_verify($password, $user["password"])) {
+    } else {
 
-                if ($user["status"] !== "active") {
+        // Find user by email
+        $stmt = $conn->prepare(
+            "SELECT id, username, email, password, role, status
+             FROM users
+             WHERE email = ?
+             LIMIT 1"
+        );
+
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+
+        $stmt->bind_result(
+            $id,
+            $username,
+            $userEmail,
+            $hashedPassword,
+            $role,
+            $status
+        );
+
+        if ($stmt->fetch()) {
+
+            // Verify password
+            if (password_verify($password, $hashedPassword)) {
+
+                // Check account status
+                if ($status !== "active") {
+
                     $error = "Your account is not active.";
+
                 } else {
 
-                    // Prevent session fixation
                     session_regenerate_id(true);
 
-                    // Store user information
-                    $_SESSION["user_id"] = $user["id"];
-                    $_SESSION["username"] = $user["username"];
-                    $_SESSION["email"] = $user["email"];
-                    $_SESSION["role"] = $user["role"];
+                    // Store user information in session
+                    $_SESSION['user_id'] = $id;
+                    $_SESSION['username'] = $username;
+                    $_SESSION['email'] = $userEmail;
+                    $_SESSION['role'] = $role;
 
-                    // Redirect after login
+                    $stmt->close();
+                    $conn->close();
+
                     header("Location: ../dashboard.php");
-                    exit;
+                    exit();
+
                 }
 
             } else {
+
                 $error = "Invalid email or password.";
-                 header("Location: ../login.php");
-                exit;
+
             }
+
+        } else {
+
+            $error = "Invalid email or password.";
+
         }
+
+        $stmt->close();
+
     }
 
-    $conn->close();
+}
 
+$conn->close();
 
-    require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
+
 ?>
+
 <body class="bg-body-tertiary">
 
     <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
@@ -95,16 +108,19 @@
 
                 <!-- Logo -->
                 <div class="d-flex align-items-center gap-3">
+
                     <div class="bg-white bg-opacity-25 rounded-3 p-3">
                         <i class="bi bi-boxes fs-3"></i>
                     </div>
 
                     <div>
                         <h4 class="fw-bold mb-0">InventoryPro</h4>
+
                         <small class="text-white-50">
                             Inventory Management System
                         </small>
                     </div>
+
                 </div>
 
                 <!-- Welcome Information -->
@@ -142,7 +158,6 @@
 
                 </div>
 
-                <!-- Copyright -->
                 <small class="text-white-50">
                     &copy; InventoryPro. All rights reserved.
                 </small>
@@ -154,17 +169,26 @@
 
                 <!-- Mobile Logo -->
                 <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
+
                     <i class="bi bi-boxes text-primary fs-3"></i>
-                    <span class="fw-bold fs-4">InventoryPro</span>
+
+                    <span class="fw-bold fs-4">
+                        InventoryPro
+                    </span>
+
                 </div>
 
                 <!-- Back Home -->
                 <div class="text-end mb-4">
+
                     <a href="../index.php"
                        class="text-decoration-none text-body-secondary small">
+
                         <i class="bi bi-arrow-left me-1"></i>
                         Back to Home
+
                     </a>
+
                 </div>
 
                 <!-- Login Header -->
@@ -185,8 +209,23 @@
 
                 </div>
 
-                <!-- LOGIN FORM: UI ONLY -->
-                <form method="post">
+                <!-- ERROR MESSAGE -->
+                <?php if (!empty($error)): ?>
+
+                    <div class="alert alert-danger d-flex align-items-center gap-2">
+
+                        <i class="bi bi-exclamation-circle-fill"></i>
+
+                        <span>
+                            <?= htmlspecialchars($error); ?>
+                        </span>
+
+                    </div>
+
+                <?php endif; ?>
+
+                <!-- LOGIN FORM -->
+                <form method="POST">
 
                     <!-- Email -->
                     <div class="mb-4">
@@ -196,95 +235,103 @@
                         </label>
 
                         <div class="input-group">
+
                             <span class="input-group-text bg-body-tertiary">
                                 <i class="bi bi-envelope"></i>
                             </span>
 
-                            <input type="email"
-                                   id="email"
-                                   name="email"
-                                   class="form-control py-3"
-                                   placeholder="Enter your email">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control py-3"
+                                placeholder="Enter your email"
+                                value="<?= htmlspecialchars($email); ?>"
+                                autocomplete="email"
+                                required
+                            >
+
                         </div>
 
                     </div>
 
                     <!-- Password -->
-                    <div class="mb-3">
+                    <div class="mb-4">
 
                         <label for="password" class="form-label fw-semibold">
                             Password
                         </label>
 
                         <div class="input-group">
+
                             <span class="input-group-text bg-body-tertiary">
                                 <i class="bi bi-lock"></i>
                             </span>
 
-                            <input type="password"
-                                   id="password"
-                                   name="password"
-                                   class="form-control py-3"
-                                   placeholder="Enter your password">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control py-3"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
                         </div>
-
-                    </div>
-
-                    <!-- Remember Me / Forgot Password -->
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-
-                        <div class="form-check">
-                            <input class="form-check-input"
-                                   type="checkbox"
-                                   id="rememberMe">
-
-                            <label class="form-check-label text-body-secondary small"
-                                   for="rememberMe">
-                                Remember me
-                            </label>
-                        </div>
-
-                        <a href="#"
-                           class="text-primary small fw-semibold text-decoration-none">
-                            Forgot Password?
-                        </a>
 
                     </div>
 
                     <!-- Login Button -->
                     <button type="submit"
                             class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3">
+
                         <i class="bi bi-box-arrow-in-right me-2"></i>
+
                         Sign In
+
                         <i class="bi bi-arrow-right ms-2"></i>
+
                     </button>
 
                 </form>
 
                 <!-- Register Link -->
                 <div class="text-center mt-4">
+
                     <p class="text-body-secondary mb-0">
+
                         Don't have an account?
+
                         <a href="register.php"
                            class="text-primary fw-semibold text-decoration-none">
+
                             Create Account
+
                         </a>
+
                     </p>
+
                 </div>
 
-                <!-- Footer Divider -->
                 <div class="d-flex align-items-center gap-3 my-4">
+
                     <hr class="flex-grow-1">
+
                     <small class="text-body-secondary">
                         InventoryPro
                     </small>
+
                     <hr class="flex-grow-1">
+
                 </div>
 
-                <!-- Footer Message -->
                 <p class="text-center small text-body-secondary mb-0">
+
                     <i class="bi bi-shield-check text-success me-1"></i>
+
                     Your inventory workspace starts here.
+
                 </p>
 
             </div>
@@ -292,5 +339,6 @@
         </div>
 
     </main>
-</body>
 
+</body>
+</html>
