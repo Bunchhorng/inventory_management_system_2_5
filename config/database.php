@@ -1,11 +1,12 @@
 <?php
     function getDB(){
-        $host = "127.0.0.1";
+        $host = "localhost";
         $user = "root";
-        $pass = "26sina@23";
+        $pass = "";
         $db_name = "inventory_management_v2";
+        $port = "3307";
 
-        $conn = mysqli_connect($host, $user, $pass, $db_name);
+        $conn = mysqli_connect($host, $user, $pass, $db_name,$port);
 
         if(!$conn){
             echo "Connect to database failed";
