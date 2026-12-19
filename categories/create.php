@@ -1,7 +1,26 @@
 
 <?php
-// require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/../includes/auth_check.php';
 require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../config/database.php';
+
+$conn = getDB();
+
+if($_SERVER['REQUEST_METHOD'] === "POST"){
+    $name = trim($_POST['name']) ?? "";
+
+    $query = "INSERT INTO categories(category_name)
+            VALUES(?)";
+
+    $stmt = mysqli_prepare($conn, $query);
+    mysqli_stmt_bind_param($stmt, 's', $name);
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+    header("Location: index.php");
+    exit();
+}
 ?>
 
 <div class="d-flex vh-100 overflow-hidden">
@@ -104,16 +123,11 @@ require_once __DIR__ . '/../includes/header.php';
                             <i class="bi bi-check-circle me-2"></i>
                             Save Category
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
         </div>
-
     </div>
-
 </main>
 
     </div>
