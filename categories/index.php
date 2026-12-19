@@ -91,7 +91,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <td>
 
                                             <!-- Update Button -->
-                                            <a href="update.php?id=<?= (int) $category['id']; ?>"
+                                            <a href="update.php?id=<?= (int) $category['id'];?>"
                                                class="btn btn-warning btn-sm">
 
                                                 <i class="bi bi-pencil-square"></i>
