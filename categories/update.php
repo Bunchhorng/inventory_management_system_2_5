@@ -1,7 +1,71 @@
 
 <?php
-// require_once __DIR__ . '/includes/auth_check.php';
+
+require_once __DIR__ . '/../includes/auth_check.php';
+require_once __DIR__ . '/../config/database.php';
+
+$conn = getDB();
+
+$id = (int) ($_GET['id'] ?? 0);
+
+$error = "";
+
+// Get category by ID
+$sql = "SELECT * FROM categories WHERE id = ?";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+mysqli_stmt_bind_param($stmt, 'i', $id);
+
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+
+$category = mysqli_fetch_assoc($result);
+
+mysqli_stmt_close($stmt);
+
+// Check category
+if (!$category) {
+    http_response_code(404);
+    exit("Category not found.");
+}
+
+// Update category
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $name = trim($_POST['name'] ?? "");
+
+    if ($name === "") {
+        $error = "Category name is required.";
+    } else {
+        $sql = "UPDATE categories
+                SET category_name = ?, updated_at = NOW()
+                WHERE id = ?";
+
+        $stmt = mysqli_prepare($conn, $sql);
+
+        mysqli_stmt_bind_param($stmt, 'si', $name, $id);
+
+        if (mysqli_stmt_execute($stmt)) {
+
+            mysqli_stmt_close($stmt);
+            mysqli_close($conn);
+
+            header("Location: index.php");
+            exit();
+
+        } else {
+            $error = "Failed to update category.";
+        }
+
+        mysqli_stmt_close($stmt);
+    }
+}
+
+mysqli_close($conn);
+
 require_once __DIR__ . '/../includes/header.php';
+
 ?>
 
 <div class="d-flex vh-100 overflow-hidden">
@@ -80,7 +144,8 @@ require_once __DIR__ . '/../includes/header.php';
                                    name="name"
                                    placeholder="Enter category name (e.g. Electronics)"
                                    maxlength="100"
-                                   required>
+                                   required
+                                   value="<?= $category['category_name'] ?>">
                         </div>
 
                     </div>
