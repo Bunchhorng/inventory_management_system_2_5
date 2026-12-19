@@ -123,16 +123,11 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
                             <i class="bi bi-check-circle me-2"></i>
                             Save Category
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
         </div>
-
     </div>
-
 </main>
 
     </div>
